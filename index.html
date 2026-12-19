@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WINNER | فرمانروایان اند</title>
+<meta name="claude:search" content="Persian-language website for WINNER, a competitive Minecraft team, themed on the End dimension: void sky, floating end stone islands, obsidian pillars with crystals, an Ender Dragon flying by, a playable parkour game across End islands, and an owner profile card for ERICK.">
+<meta name="theme-color" content="#0b0618">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader"><div class="lg">WINNER</div><div class="xp"><i id="xp"></i></div><p id="lt">در حال ساخت دنیا...</p></div>
+
+<header class="nav">
+ <a class="brand" href="#home"><i></i>WINNER</a>
+ <nav id="menu" class="menu" aria-label="منو"><a href="#home">خانه</a><a href="#realm">کشف</a><a href="#game">پارکور</a><a href="join.html">ورود به تیم</a><a href="#owner">مالک</a></nav>
+ <div class="tools"><button id="mus" class="ib" aria-pressed="false" title="موسیقی">♪</button><button id="bg" class="ib burger" aria-label="منو" aria-expanded="false">☰</button></div>
+</header>
+
+<main>
+<section id="home" class="hero">
+ <div class="cam"><div class="zoom"><div class="plate" id="plate">
+  <img class="far" src="assets/images/hero.jpg" alt="قلعه WINNER بر جزیره‌های شناور در غروب، با اژدهای اند در آسمان" width="1672" height="941" fetchpriority="high">
+  <div class="near"></div>
+  <i class="glow g-sun"></i><i class="glow g-portal"></i><i class="glow g-crown"></i><i class="glow g-lamp"></i>
+ </div></div></div>
+ <div class="fog f1"></div><div class="fog f2"></div>
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <div class="shade"></div>
+ <div class="hero-in">
+  <span class="chip">WINNER · تیم رسمی ماینکرفت</span>
+  <h1>قلعه‌ی قهرمانان، بالاتر از ابرها</h1>
+  <p class="lead">پارکور، PvP و ماجراجویی روی جزیره‌های شناور. وارد قلمرو WINNER شو.</p>
+  <div class="acts"><a class="btn pri" href="join.html">پیوستن به تیم</a><a class="btn gh" href="#realm">کشف WINNER</a></div>
+ </div>
+ <a class="scroll" href="#realm" aria-label="رفتن به پایین"><span></span></a>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="tk"><span>BEYOND THE CLOUDS</span><b>◆</b><span>WINNER</span><b>◆</b><span>RULERS OF THE END</span><b>◆</b><span>PLAY · RISE · CONQUER</span><b>◆</b><span>BEYOND THE CLOUDS</span><b>◆</b><span>WINNER</span><b>◆</b><span>RULERS OF THE END</span><b>◆</b><span>PLAY · RISE · CONQUER</span><b>◆</b></div></div>
+
+<section id="realm" class="sec"><div class="wrap">
+ <h2>قلمرو WINNER</h2><p class="sub">از اینجا وارد بخش‌های سایت شو.</p>
+ <div class="pillars">
+  <a class="pil" href="#game"><i></i><b>پارکور اند</b><span>از جزیره‌ها بپر و به تخم اژدها برس.</span></a>
+  <a class="pil" href="#owner"><i></i><b>مالک تیم</b><span>با ERICK آشنا شو.</span></a>
+  <a class="pil" href="join.html"><i></i><b>عضویت</b><span>آزمون ورودی را بده و وارد تیم شو.</span></a>
+ </div>
+</div></section>
+
+<section id="game" class="sec alt"><div class="wrap">
+ <h2>پارکور اند</h2><p class="sub">۳۰ مرحله؛ هر مرحله سخت‌تر از قبلی. از مرحله ۲۵ به بعد تقریباً غیرممکن است!</p>
+ <div class="plr" id="plr"></div>
+ <div class="bar"><div class="lvs" id="lvs"></div><div class="hud"><span id="hT">0.00s</span><span id="hB">-</span><span id="hF">☠0</span></div></div>
+ <div class="lgrid" id="lgrid" hidden></div>
+ <div class="stage"><canvas id="g" width="640" height="360"></canvas><div class="ov" id="ov"></div></div>
+ <div class="pad"><div class="grp"><button class="btn gh" data-k="l" aria-label="چپ">◀</button><button class="btn gh" data-k="r" aria-label="راست">▶</button></div><button class="btn pri" data-k="j" aria-label="پرش">▲</button></div>
+ <p class="hint">کیبورد: فلش‌ها یا A/D و Space برای پرش. گوشی: دکمه‌های زیر بازی. میله‌های اند چک‌پوینت‌اند.</p>
+ <div class="board panel" id="board"></div>
+</div></section>
+
+<section id="admission" class="sec"><div class="wrap">
+ <h2>ورود به تیم WINNER</h2><p class="sub">یک آزمون ۱۰ سؤالی ماینکرفت بده؛ با حداقل ۷ پاسخ درست می‌توانی عضو تیم شوی.</p>
+ <a class="btn pri big" href="join.html">شروع آزمون عضویت</a>
+</div></section>
+
+<section id="owner" class="sec"><div class="wrap own">
+ <div class="orb"><svg class="crown" viewBox="0 0 32 24"><path d="M2 20 0 6l8 6 8-10 8 10 8-6-2 14z" fill="currentColor"/><rect x="2" y="21" width="28" height="3" fill="currentColor"/></svg><span class="ring"></span><span class="ring r2"></span><img src="assets/images/erick.gif" alt="ERICK" width="300" height="300"></div>
+ <div class="panel"><div class="name">ERICK</div><span class="badge">OWNER</span>
+  <div class="info"><div>نام واقعی<b>Mohammad Reza</b></div><div>محل<b>Ahvaz, Iran</b></div><div>سن<b>17</b></div><div>تلگرام<b>@ERICK_EVIL</b></div></div>
+  <a class="btn pri" data-tg="ERICK_EVIL" data-msg="سلام ERICK! درباره تیم WINNER پیام دارم." href="https://t.me/ERICK_EVIL" target="_blank" rel="noopener">پیام به ERICK</a></div>
+</div></section>
+
+<section id="contact" class="sec alt"><div class="wrap">
+ <h2>تماس با ما</h2><p class="sub">دکمه‌ها تلگرام را با پیام آماده باز می‌کنند.</p>
+ <div class="ct"><div class="panel"><h3>عضوگیری تیم</h3><p class="handle">@resiit</p><p>برای ورود به تیم یا پرسیدن شرایط پذیرش پیام بده.</p><a class="btn pri" data-tg="resiit" data-msg="سلام! می‌خواهم به تیم WINNER بپیوندم." href="https://t.me/resiit" target="_blank" rel="noopener">پیام به عضوگیری</a></div>
+ <div class="panel"><h3>مالک تیم</h3><p class="handle">@ERICK_EVIL</p><p>برای همکاری و موضوعات مهم با ERICK صحبت کن.</p><a class="btn gh" data-tg="ERICK_EVIL" data-msg="سلام ERICK! درباره تیم WINNER پیام دارم." href="https://t.me/ERICK_EVIL" target="_blank" rel="noopener">پیام به ERICK</a></div></div>
+</div></section>
+</main>
+
+<footer><div class="brand"><i></i>WINNER</div>
+ <div class="links"><a href="#home">خانه</a><a href="#game">پارکور</a><a href="#owner">مالک</a></div>
+ <p>© <span id="yr"></span> تیم WINNER. سایت هواداری است و وابسته به Mojang یا Microsoft نیست.</p>
+ <a class="credit" href="https://t.me/resiit" target="_blank" rel="noopener">طراحی سایت: <b dir="ltr">yosf</b> · پیام در تلگرام</a></footer>
+<script src="script.js"></script>
+</body>
+</html>

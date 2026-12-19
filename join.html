@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ورود به تیم WINNER</title>
+<meta name="claude:search" content="Persian admission exam page for the WINNER Minecraft team: a registration form for Minecraft username and age, then a 10-question multiple-choice Minecraft quiz. Seven correct answers or more earns a Telegram contact to join the team.">
+<meta name="theme-color" content="#0b0618">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><a class="brand" href="index.html"><i></i>WINNER</a><a class="btn gh" href="index.html">بازگشت به سایت</a></header>
+<main class="jmain"><div class="wrap">
+ <h1 class="jt">ورود به تیم WINNER</h1>
+ <p class="sub">اسم و سنت را وارد کن، به ۱۰ سؤال ماینکرفت جواب بده و با حداقل ۷ پاسخ درست، آیدی تلگرام عضوگیری را بگیر.</p>
+ <div id="adm" class="adm panel" aria-live="polite"><noscript>برای شرکت در آزمون باید جاوا اسکریپت مرورگرت روشن باشد.</noscript></div>
+</div></main>
+<footer><div class="brand"><i></i>WINNER</div>
+ <p>© <span id="yr"></span> تیم WINNER</p>
+ <a class="credit" href="https://t.me/resiit" target="_blank" rel="noopener">طراحی سایت: <b dir="ltr">yosf</b> · پیام در تلگرام</a></footer>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+/* ---- bubble-pop click sound ---- */
+(()=>{let AC;const pop=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+ o.type='sine';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1100,t+.06);o.frequency.exponentialRampToValueAtTime(260,t+.17);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.19);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.21)}catch(e){}};
+ document.addEventListener('click',e=>{if(e.target.closest('.btn,.opt,.credit'))pop()})})();
+
+/* WINNER admission exam */
+(()=>{'use strict';
+const root=document.getElementById('adm');if(!root)return;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const Q=[
+{q:'برای ساخت شمشیر الماسی چند Diamond نیاز داری؟',o:['۱','۲','۳','۴'],a:1},
+{q:'کدام غذا نوار گرسنگی را بیشتر پر می‌کند؟',o:['سیب','نان','استیک پخته','هویج'],a:2},
+{q:'اسم اژدهای دنیای End چیست؟',o:['Wither','Ender Dragon','Warden','Elder Guardian'],a:1},
+{q:'برای ساخت میز Enchanting به چه چیزی نیاز داری؟',o:['۴ Obsidian، ۲ Diamond و ۱ کتاب','۳ Diamond و ۳ آهن','۲ Obsidian و ۱ زمرد','۴ آهن و ۱ کتاب'],a:0},
+{q:'کدام موجود در برابر نور خورشید می‌سوزد؟',o:['Creeper','Zombie','Enderman','Spider'],a:1},
+{q:'برای رام کردن گرگ از چه چیزی استفاده می‌کنی؟',o:['گوشت','ماهی','استخوان','گندم'],a:2},
+{q:'کدام آیتم برای رفتن به Nether استفاده می‌شود؟',o:['Eye of Ender','Nether Star','Flint and Steel','Totem'],a:2},
+{q:'کدام موجود را می‌توان با Seagrass تکثیر کرد؟',o:['گاو','لاک‌پشت','گوسفند','اسب'],a:1},
+{q:'برای ساخت یک کمان به چه چیزهایی نیاز داری؟',o:['۳ چوب و ۳ نخ','۲ چوب و ۲ آهن','۳ چوب و ۱ الماس','۲ نخ و ۲ چوب'],a:0},
+{q:'کدام بلوک برای ساخت Nether Portal استفاده می‌شود؟',o:['Obsidian','Bedrock','Crying Obsidian','Blackstone'],a:0}];
+const PASS=7,LET=['الف','ب','ج','د'],fa=n=>Number(n).toLocaleString('fa-IR');
+const nd=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const S={user:'',tg:'',age:'',list:[],i:0,score:0,busy:false};let fx=0;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(){try{return JSON.parse(localStorage.getItem('winner_reg')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('winner_reg',JSON.stringify(v))}catch(e){}}};
+const put=(html,cls)=>{fx++;root.className='adm panel'+(cls?' '+cls:'');root.innerHTML=html;root.querySelectorAll('[data-u]').forEach(e=>e.textContent=S.user)};
+const top=()=>root.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+
+function register(){const v=store.get();
+ put(`<form id="reg" novalidate><h3>ثبت‌نام آزمون ورودی</h3><p class="note">قبل از شروع، مشخصاتت را وارد کن. آزمون ۱۰ سؤال دارد و برای قبولی حداقل ۷ پاسخ درست لازم است.</p>
+ <label>نام کاربری ماینکرفت <em>(الزامی)</em><input name="u" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" placeholder="Steve_123" required></label><small class="err" id="eU"></small>
+ <label>سن <em>(الزامی)</em><input name="a" required inputmode="numeric" maxlength="2" autocomplete="off" placeholder="مثلاً ۱۶"></label><small class="err" id="eA"></small>
+ <button class="btn pri big" type="submit">شروع آزمون عضویت</button>
+ <p class="note">اطلاعاتت فقط در همین مرورگر ذخیره می‌شود و جایی ارسال نمی‌شود.</p></form>`);
+ const f=root.querySelector('#reg');f.u.value=S.user||v.user||'';f.a.value=S.age||v.age||'';
+ f.onsubmit=e=>{e.preventDefault();const u=f.u.value.trim(),a=nd(f.a.value.trim());let ok=true,first=null;
+  const chk=(id,el,msg)=>{root.querySelector(id).textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');if(msg){ok=false;first=first||el}};
+  chk('#eU',f.u,/^[A-Za-z0-9_]{3,16}$/.test(u)?'':'نام کاربری باید ۳ تا ۱۶ کاراکتر انگلیسی (حرف، عدد یا _) باشد.');
+  chk('#eA',f.a,/^\d{1,2}$/.test(a)&&+a>=5?'':'سن باید عددی بین ۵ تا ۹۹ باشد.');
+  if(!ok){first.focus();return}
+  S.user=u;S.tg='';S.age=a;store.set({user:u,age:a});start()}}
+
+function start(){S.list=shuf(Q).map(q=>{const idx=shuf([0,1,2,3]);return{q:q.q,o:idx.map(k=>q.o[k]),c:idx.indexOf(q.a)}});S.i=0;S.score=0;S.busy=false;ask(true)}
+
+function ask(sc){const q=S.list[S.i],n=S.list.length;
+ put(`<div class="qhead"><span>بازیکن: <b dir="ltr" data-u></b></span><span>سؤال ${fa(S.i+1)} از ${fa(n)}</span></div>
+ <div class="pg" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${S.i}"><i style="width:${S.i/n*100}%"></i></div>
+ <h3 class="qt" tabindex="-1">${q.q}</h3>
+ <div class="opts">${q.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}"><b>${LET[k]}</b><span dir="auto">${o}</span></button>`).join('')}</div>`);
+ root.querySelector('.qt').focus({preventScroll:true});if(sc)top();
+ root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k,b))}
+
+function pick(k,btn){if(S.busy)return;S.busy=true;const q=S.list[S.i],n=S.list.length;
+ root.querySelectorAll('.opt').forEach(b=>b.disabled=true);btn.classList.add('sel');
+ if(k===q.c)S.score++;
+ const bar=root.querySelector('.pg i');if(bar)bar.style.width=(S.i+1)/n*100+'%';
+ setTimeout(()=>{S.i++;S.busy=false;S.i<n?ask(false):finish()},RM?0:650)}
+
+function finish(){S.score>=PASS?win():lose()}
+
+function win(){const msg=`سلام! من ${S.user} هستم و در آزمون ورودی تیم WINNER نمره ${fa(S.score)} از ۱۰ گرفتم.`+(S.tg?` آیدی تلگرام من: @${S.tg}`:'')+(S.age?` سن: ${fa(S.age)}`:'');
+ put(`<div class="win"><canvas class="pc"></canvas>
+ <svg class="crownBig" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 20 0 6l8 6 8-10 8 10 8-6-2 14z" fill="currentColor"/><rect x="2" y="21" width="28" height="3" fill="currentColor"/></svg>
+ <div class="wlogo">WINNER</div>
+ <h3>تبریک! تو آزمون ورودی تیم WINNER قبول شدی!</h3>
+ <p>فقط یک قدم تا ورود به خانواده WINNER باقی مونده. تو می‌تونی عضو تیم بشی!</p>
+ <p class="note">آیدی تلگرام عضوگیری:</p><div class="tgid" dir="ltr">@resiit</div>
+ <div class="stats"><div><small>نام کاربری</small><b dir="ltr" data-u></b></div><div><small>امتیاز</small><b>${fa(S.score)} از ${fa(10)}</b></div></div>
+ <a class="btn pri big pulse" href="https://t.me/resiit" target="_blank" rel="noopener">ورود به تلگرام و تکمیل عضویت</a>
+ <div class="msgbox"><small>پیام آماده برای ارسال به @resiit:</small><output id="pm" dir="auto"></output><button type="button" class="btn gh" id="cp">کپی پیام</button></div></div>`,'ok');
+ root.querySelector('#pm').textContent=msg;top();particles(root.querySelector('.pc'));
+ const cp=root.querySelector('#cp');cp.onclick=()=>{const done=()=>{cp.textContent='کپی شد ✓'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(done,sel);else sel();
+  function sel(){const r=document.createRange();r.selectNodeContents(root.querySelector('#pm'));const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='متن انتخاب شد؛ کپی کن'}}}
+
+function lose(){put(`<div class="lose"><div class="skull" aria-hidden="true">☠</div>
+ <h3>متأسفانه هنوز شرایط ورود به WINNER رو نداری!</h3>
+ <p class="note">برای قبولی حداقل ${fa(PASS)} پاسخ درست لازم است.</p>
+ <div class="stats"><div><small>نام کاربری</small><b dir="ltr" data-u></b></div><div><small>امتیاز</small><b>${fa(S.score)} از ${fa(10)}</b></div></div>
+ <div class="row"><button type="button" class="btn pri big" id="retry">تلاش دوباره</button><button type="button" class="btn gh" id="edit">ویرایش مشخصات</button></div></div>`,'fail');
+ top();root.querySelector('#retry').onclick=start;root.querySelector('#edit').onclick=register}
+
+function particles(c){if(RM||!c)return;const id=fx,x=c.getContext('2d'),r=c.getBoundingClientRect(),W=c.width=r.width,H=c.height=r.height;
+ const mk=b=>({x:b?W/2:Math.random()*W,y:b?H*.3:H+8,vx:b?(Math.random()-.5)*8:0,vy:b?-Math.random()*7:-(.4+Math.random()*1.3),s:2+Math.random()*4,c:Math.random()<.55?'255,190,80':'190,110,255'});
+ const P=Array.from({length:130},(_,i)=>mk(i<60));
+ (function f(){if(id!==fx||!c.isConnected)return;x.clearRect(0,0,W,H);
+  P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.vx){p.vy+=.14;p.vx*=.985}if(p.y>H+10||p.y<-10||p.x<-10||p.x>W+10)Object.assign(p,mk(false));
+   const a=Math.max(0,Math.min(1,p.y/H+.25));x.fillStyle='rgba('+p.c+','+a*.25+')';x.fillRect(p.x-p.s,p.y-p.s,p.s*3,p.s*3);x.fillStyle='rgba('+p.c+','+a+')';x.fillRect(p.x,p.y,p.s,p.s)});
+  requestAnimationFrame(f)})()}
+
+register();
+})();
+</script>
+</body>
+</html>
